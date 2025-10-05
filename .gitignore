@@ -1,0 +1,54 @@
+# Ignore Python virtual environment directories
+venv/
+env/
+# Ignore compiled Python files
+__pycache__/
+*.pyc
+# Ignore Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+# Ignore data files
+data/
+*.csv
+*.tsv
+# Ignore model files
+models/
+*.h5
+*.pt
+# Ignore logs
+logs/
+*.log
+# Ignore system files
+.DS_Store
+Thumbs.db
+# Ignore IDE specific files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+# Ignore coverage reports
+htmlcov/
+.coverage
+.coverage.*
+# Ignore distribution files
+dist/
+build/
+*.egg-info/
+# Ignore temporary files
+*.tmp
+*.swp
+*.bak
+*.~*
+# Ignore Jupyter Notebook output files
+*.nbconvert.ipynb
+# Ignore environment files
+.env
+.venv
+# Ignore pytest cache
+.pytest_cache/
+# Ignore mypy cache
+.mypy_cache/
+.dmypy.json
+dmypy.sock
+# Ignore celery beat schedule file
+celerybeat-schedule
+# Ignore Sphinx documentation build files
