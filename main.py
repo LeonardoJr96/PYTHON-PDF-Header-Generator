@@ -283,12 +283,37 @@ def create_watermark(c, maq, item, peso, qtd, material, data, page_size, rotated
     x_center = width / 2
 
     text_item = f'{item}'
-    text_maq = f"MAQ: {maq}     {material}     Mold: {qtd}"
-    text_peso = f"{data}     PESO: {peso}"
 
-    c.drawRightString(x_right_limit - 330, y_pos_maq + 35, text_item)
-    c.drawCentredString(x_center, y_pos_maq, text_maq)
-    c.drawCentredString(x_center + 120, y_pos_maq - 35, text_peso)
+    txt_maq = "MAQ: "
+    info_maq = f'{maq}'
+
+    info_material = f'{material}'
+
+    txt_mold = 'Mold: '
+    info_mold = f'{qtd}'
+
+    info_data = f'{data}'
+
+    txt_peso = f'PESO: '
+    info_peso = f'{peso}'
+
+    item_x_pos = x_right_limit - 20
+    c.setFont('Helvetica-Bold', TEXT_FONT_SIZE - 8)
+    c.drawCentredString(item_x_pos - 240, y_pos_maq + 50, text_item)
+
+    c.setFont('Helvetica-Bold', TEXT_FONT_SIZE - 5)
+    c.drawCentredString(item_x_pos - 240, y_pos_maq + 30, info_material)   # informação de material
+
+    c.drawCentredString(item_x_pos - 240, y_pos_maq + 5, info_data)   # informação de data / reposição
+
+    c.drawRightString(item_x_pos - 420, y_pos_maq + 30, txt_maq) # texto maq
+    c.drawString(item_x_pos - 419, y_pos_maq + 30, info_maq) # info maq    
+
+    c.drawRightString(item_x_pos - 30, y_pos_maq + 30, txt_mold) # texto mold
+    c.drawString(item_x_pos - 29, y_pos_maq + 30, info_mold) # info mold
+
+    c.drawRightString(item_x_pos - 30, y_pos_maq + 5, txt_peso) # texto peso
+    c.drawString(item_x_pos - 29, y_pos_maq + 5, info_peso) # info peso
 
 def generate_watermark_pdf(maq, item, peso, qtd, material, data, landscape_mode=False, temp_filename="watermark_temp.pdf"):
     page_size = landscape(A4) if landscape_mode else portrait(A4)
